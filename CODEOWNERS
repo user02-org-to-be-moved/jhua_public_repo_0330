@@ -1,0 +1,11 @@
+# CODEOWNERS - 測試遷移後 team reference 是否正確
+# 注意：GEI 不會自動更新 @org/team 引用
+
+# 全域
+* @user02-org-to-be-moved/platform-team
+
+# 文件
+/docs/ @user02-org-to-be-moved/docs-team
+
+# CI/CD
+/.github/ @user02-org-to-be-moved/devops-team

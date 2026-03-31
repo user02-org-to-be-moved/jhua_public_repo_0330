@@ -1,0 +1,34 @@
+# 此 workflow 的「定義檔」會隨 git source 遷移
+# 但 workflow run history、secrets、variables、environments 不會遷移
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: python -c "print('Tests passed!')"
+        env:
+          # 這些 secrets 不會遷移，需要在目的地重新設定
+          API_KEY: ${{ secrets.API_KEY }}
+          DB_CONNECTION: ${{ secrets.DB_CONNECTION }}
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    # Environment 不會遷移
+    environment: production
+    steps:
+      - name: Deploy
+        run: echo "Deploying..."
