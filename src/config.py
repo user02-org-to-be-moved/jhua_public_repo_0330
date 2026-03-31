@@ -2,7 +2,7 @@
 
 CONFIG = {
     "app_name": "GEI Migration Test",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "debug": False,
     "database": {
         "host": "localhost",
